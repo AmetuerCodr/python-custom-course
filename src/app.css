@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+
+/*
+  Vibrant, bold aesthetic: deep violet base, magenta and hot pink gradients,
+  with an electric cyan accent reserved for Run buttons and primary actions.
+  Tailwind v4 CSS-first theme tokens.
+*/
+@theme {
+	--font-display: 'Syne', ui-sans-serif, system-ui, sans-serif;
+	--font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+	--color-void: #0c0417;
+	--color-ink: #150826;
+	--color-plum: #1e0b38;
+	--color-grape: #2a0a4a;
+
+	--color-violet-glow: #7c3aed;
+	--color-magenta: #c026d3;
+	--color-hotpink: #ec4899;
+	--color-fuchsia-glow: #f0abfc;
+
+	--color-cyan-pop: #22d3ee;
+	--color-lime-pop: #a3e635;
+
+	--color-haze: #cbb6e8;
+}
+
+:root {
+	color-scheme: dark;
+	--edge: color-mix(in oklab, white 12%, transparent);
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+	}
+}
+
+body {
+	background:
+		radial-gradient(1200px 800px at 15% -10%, #3b0d63 0%, transparent 55%),
+		radial-gradient(1000px 700px at 100% 0%, #7a1050 0%, transparent 50%),
+		radial-gradient(900px 900px at 50% 120%, #1b0736 0%, transparent 60%),
+		var(--color-void);
+	background-attachment: fixed;
+	color: #ece7f5;
+	font-family: var(--font-sans);
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+	min-height: 100vh;
+}
+
+::selection {
+	background: var(--color-hotpink);
+	color: white;
+}
+
+/* Focus ring that reads on the dark violet ground. */
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+	outline: 2px solid var(--color-cyan-pop);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+/* Thin, on-theme scrollbars. */
+* {
+	scrollbar-width: thin;
+	scrollbar-color: var(--color-violet-glow) transparent;
+}
+*::-webkit-scrollbar {
+	height: 10px;
+	width: 10px;
+}
+*::-webkit-scrollbar-thumb {
+	background: color-mix(in oklab, var(--color-violet-glow) 70%, transparent);
+	border-radius: 999px;
+}
+
+/* Utility text classes leaning on the display face. */
+.font-display {
+	font-family: var(--font-display);
+	letter-spacing: -0.02em;
+}
+.font-mono {
+	font-family: var(--font-mono);
+}
+
+.text-gradient {
+	background: linear-gradient(100deg, #f0abfc 0%, #ec4899 45%, #22d3ee 105%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+/* Shiki output: strip its inline background and padding so it drops into
+   our own panels, and give code cells our mono font. */
+.shiki,
+.shiki span {
+	font-family: var(--font-mono) !important;
+	font-variant-ligatures: none;
+}
+.shiki {
+	background: transparent !important;
+	margin: 0;
+	padding: 0;
+	font-size: 0.875rem;
+	line-height: 1.65;
+	tab-size: 4;
+}
+
+.grain {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	opacity: 0.5;
+	mix-blend-mode: overlay;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes float-slow {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-10px);
+	}
+}
+@keyframes shimmer {
+	0% {
+		background-position: 0% 50%;
+	}
+	100% {
+		background-position: 200% 50%;
+	}
+}

@@ -1,0 +1,13 @@
+[build]
+	command = "bun run build"
+	publish = "build"
+
+[build.environment]
+	NODE_VERSION = "22"
+
+# SPA-style fallback is not needed: every route is prerendered to static HTML.
+# Long cache for the immutable hashed assets SvelteKit emits.
+[[headers]]
+	for = "/_app/immutable/*"
+	[headers.values]
+		Cache-Control = "public, max-age=31536000, immutable"
